@@ -3,7 +3,9 @@
 SAIRA (Smart AI Resume-based Interview Assistant) is an AI-powered mock interview platform designed to help students and job seekers prepare for technical and HR interviews.
 
 Users can upload their resumes, receive interview questions based on their skills, answer questions using voice interaction, and receive automated feedback on their answers.
+## 🌐 Live Demo
 
+**Try SAIRA here:** https://saira-orpin.vercel.app/
 ## ✨ Features
 
 - 📄 Resume PDF Upload
