@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import "./SairaRobot.css";
-
+import API_BASE_URL from "../api";
 function SairaRobot({
     questions = [],
     resumeId,
@@ -447,7 +447,7 @@ function SairaRobot({
             const token = localStorage.getItem("token");
 
             const response = await fetch(
-                "http://localhost:5000/api/ai/evaluate-interview",
+                `${API_BASE_URL}/api/ai/evaluate-interview`,
                 {
                     method: "POST",
 

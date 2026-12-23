@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./Dashboard.css";
-
+import API_BASE_URL from "../api";
 import {
     ResponsiveContainer,
     BarChart,
@@ -54,7 +54,7 @@ function Dashboard() {
                 }
 
                 const response = await fetch(
-                    "http://localhost:5000/api/auth/interviews",
+                    `${API_BASE_URL}/api/auth/interviews`,
                     {
                         method: "GET",
                         headers: {

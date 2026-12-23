@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Navbar from "../components/Navbar";
 import SairaRobot from "../components/SairaRobot";
+import API_BASE_URL from "../api";
 // Safely handle backend responses
 async function handleApiResponse(response) {
     const data = await response.json().catch(() => ({}));
@@ -71,7 +72,7 @@ const [questions, setQuestions] = useState([]);
         formData.append("resume", resume);
 
         const uploadResponse = await fetch(
-            "http://localhost:5000/api/resume/upload",
+            `${API_BASE_URL}/api/resume/upload`,
             {
                 method: "POST",
                 headers: {
@@ -95,7 +96,7 @@ setResumeId(uploadedResumeId);
         setMessage("SAIRA is analyzing your resume...");
 
         const processResponse = await fetch(
-            `http://localhost:5000/api/ai/process-resume/${uploadedResumeId}`,
+            `${API_BASE_URL}/api/ai/process-resume/${uploadedResumeId}`,
             {
                 method: "POST",
                 headers: {
@@ -124,7 +125,7 @@ setResumeId(uploadedResumeId);
         setMessage("SAIRA is preparing your interview questions...");
 
         const questionResponse = await fetch(
-            "http://localhost:5000/api/ai/generate-questions",
+            `${API_BASE_URL}/api/ai/generate-questions`,
             {
                 method: "POST",
                 headers: {
