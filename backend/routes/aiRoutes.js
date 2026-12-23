@@ -7,11 +7,14 @@ const Resume = require("../models/Resume");
 const Interview = require("../models/Interview");
 const authMiddleware = require("../middleware/authMiddleware");
 const router = express.Router();
+// Python AI Service URL
+const AI_SERVICE_URL =
+    process.env.AI_SERVICE_URL || "http://127.0.0.1:8000";
 // Test communication with Python AI Service
 router.get("/health", async (req, res) => {
     try {
         const response = await axios.get(
-            "http://127.0.0.1:8000/health"
+            `${AI_SERVICE_URL}/health`
         );
 
         res.status(200).json({
@@ -36,7 +39,7 @@ router.get("/health", async (req, res) => {
 router.post("/analyze-resume", async (req, res) => {
     try {
         const response = await axios.post(
-            "http://127.0.0.1:8000/analyze-resume",
+            `${AI_SERVICE_URL}/analyze-resume`,
             {
                 resume_text: req.body.resume_text
             }
@@ -57,7 +60,7 @@ router.post("/analyze-resume", async (req, res) => {
 router.post("/generate-questions", async (req, res) => {
     try {
         const response = await axios.post(
-            "http://127.0.0.1:8000/generate-questions",
+            `${AI_SERVICE_URL}/generate-questions`,
             {
                 skills: req.body.skills,
                 difficulty: req.body.difficulty,
@@ -108,7 +111,7 @@ router.post(
             }
 
             const response = await axios.post(
-                "http://127.0.0.1:8000/evaluate-answer",
+                `${AI_SERVICE_URL}/evaluate-answer`,
                 {
                     question,
                     answer,
@@ -188,7 +191,7 @@ router.post(
                 }
 
                 const response = await axios.post(
-                    "http://127.0.0.1:8000/evaluate-answer",
+                    `${AI_SERVICE_URL}/evaluate-answer`,
                     {
                         question: item.question,
                         answer: item.answer,
@@ -424,7 +427,7 @@ router.post(
 
             // Step 1: Extract resume text using Python
             const extractionResponse = await axios.post(
-                "http://127.0.0.1:8000/extract-resume",
+                `${AI_SERVICE_URL}/extract-resume`,
                 formData
             );
 
@@ -433,7 +436,7 @@ router.post(
 
             // Step 2: Analyze extracted resume text
             const analysisResponse = await axios.post(
-                "http://127.0.0.1:8000/analyze-resume",
+                `${AI_SERVICE_URL}/analyze-resume`,
                 {
                     resume_text: resumeText
                 }
