@@ -122,3 +122,13 @@ The main objective of SAIRA is to make interview preparation more accessible and
 ## 👩‍💻 Developer
 
 Developed as a Computer Science Engineering project.
+## 📸 Application Screenshots
+
+### 🏠 Home Page
+![SAIRA Home Page](screenshots/home.png)
+
+### 📊 Dashboard
+![SAIRA Dashboard](screenshots/dashboard.png)
+
+### 🎤 Interview Interface
+![SAIRA Interview](screenshots/interview.png)
