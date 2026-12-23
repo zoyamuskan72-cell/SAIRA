@@ -1,0 +1,362 @@
+.saira-robot-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+    overflow: hidden;
+    animation: robotFloat 3s ease-in-out infinite;
+}
+
+/* Robot glow */
+
+.robot-glow {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    background: rgba(155, 100, 255, 0.15);
+    border-radius: 50%;
+    filter: blur(45px);
+    z-index: -1;
+}
+
+/* Antenna */
+
+.robot-antenna {
+    width: 5px;
+    height: 35px;
+    background: #9b72e8;
+    position: relative;
+    border-radius: 10px;
+}
+
+.antenna-light {
+    width: 15px;
+    height: 15px;
+    background: #ff77bd;
+    border-radius: 50%;
+    position: absolute;
+    top: -12px;
+    left: -5px;
+    box-shadow: 0 0 15px #ff77bd;
+    animation: antennaPulse 1.5s infinite alternate;
+}
+
+/* Robot head */
+
+.robot-head {
+    width: 220px;
+    height: 185px;
+    background: linear-gradient(145deg, #f8f3ff, #d9c5ff);
+    border: 5px solid #9b72e8;
+    border-radius: 65px;
+    position: relative;
+    box-shadow: 0 12px 35px rgba(120, 70, 200, 0.25);
+    z-index: 2;
+}
+
+/* Robot ears */
+
+.robot-ear {
+    position: absolute;
+    width: 20px;
+    height: 65px;
+    background: #9b72e8;
+    border-radius: 12px;
+    top: 55px;
+}
+
+.left-ear {
+    left: -23px;
+}
+
+.right-ear {
+    right: -23px;
+}
+
+/* Face */
+
+.robot-face {
+    width: 180px;
+    height: 145px;
+    background: #30264a;
+    border-radius: 48px;
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Eyes */
+
+.robot-eyes {
+    display: flex;
+    gap: 42px;
+    margin-top: 10px;
+}
+
+.robot-eye {
+    width: 25px;
+    height: 34px;
+    background: #83e9ff;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #83e9ff;
+    position: relative;
+    transform-origin: center;
+    animation: robotBlink 4s infinite;
+}
+
+.eye-shine {
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 5px;
+    right: 5px;
+}
+
+/* Cheeks */
+
+.robot-cheeks {
+    display: flex;
+    gap: 90px;
+    margin-top: 8px;
+}
+
+.robot-cheeks span {
+    width: 16px;
+    height: 9px;
+    background: #ff82bd;
+    border-radius: 50%;
+    opacity: 0.8;
+}
+
+/* Smile */
+
+.robot-smile {
+    width: 35px;
+    height: 16px;
+    border-bottom: 4px solid #ff91c9;
+    border-radius: 50%;
+    margin-top: -2px;
+}
+
+/* Neck */
+
+.robot-neck {
+    width: 45px;
+    height: 18px;
+    background: #9b72e8;
+    border-radius: 5px;
+}
+
+/* Body */
+
+.robot-body {
+    width: 150px;
+    height: 100px;
+    background: linear-gradient(145deg, #e8ddff, #c3a8ff);
+    border: 4px solid #9b72e8;
+    border-radius: 35px 35px 25px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(120, 70, 200, 0.2);
+}
+
+.robot-body-light {
+    width: 13px;
+    height: 13px;
+    background: #73e9b4;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #73e9b4;
+    margin-bottom: 8px;
+}
+
+.robot-body-text {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #583b91;
+}
+
+.robot-body-status {
+    font-size: 8px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #7655a8;
+    margin-top: 5px;
+}
+
+/* Greeting */
+
+.robot-greeting {
+    color: #6742a6;
+    font-size: 23px;
+    font-weight: 800;
+    margin: 22px 0 5px;
+}
+
+.robot-subtitle {
+    color: #777;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Animations */
+
+@keyframes robotFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes robotBlink {
+    0%, 43%, 47%, 100% {
+        transform: scaleY(1);
+    }
+
+    45% {
+        transform: scaleY(0.08);
+    }
+}
+
+@keyframes antennaPulse {
+    from {
+        opacity: 0.5;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+/* Responsive design */
+
+@media (max-width: 480px) {
+
+    .robot-head {
+        transform: scale(0.85);
+    }
+
+    .robot-greeting {
+        font-size: 20px;
+    }
+
+}
+.robot-speak-button {
+    margin-top: 15px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #8e63d9, #bd82e8);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(142, 99, 217, 0.3);
+    transition: 0.3s ease;
+}
+
+.robot-speak-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(142, 99, 217, 0.4);
+}
+.robot-speak-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.robot-user-speech {
+    max-width: 300px;
+    margin-top: 15px;
+    padding: 12px 18px;
+    border-radius: 15px;
+    background: #f0e8ff;
+    color: #603b9b;
+    font-size: 14px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+/* Interview Countdown Timer */
+
+.interview-timer-container {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.interview-question-count {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.interview-timer {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 12px;
+    background: #f0eaff;
+    color: #6633aa;
+    font-size: 22px;
+    font-weight: bold;
+    border: 2px solid #b99ae8;
+}
+
+.timer-warning {
+    background: #fff0f0;
+    color: #d62828;
+    border-color: #e66a6a;
+}
+
+.timer-warning-message {
+    color: #d62828;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+/* SAIRA Button Layout */
+
+.robot-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 460px;
+    margin: 30px auto;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.robot-controls .robot-speak-button {
+    width: 100%;
+    min-width: 0;
+    min-height: 60px;
+    margin: 0;
+    padding: 12px 10px;
+    box-sizing: border-box;
+    font-size: 14px;
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+/* Mobile layout */
+
+@media (max-width: 400px) {
+    .robot-controls {
+        grid-template-columns: 1fr;
+        max-width: 280px;
+    }
+}

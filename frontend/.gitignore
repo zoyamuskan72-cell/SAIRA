@@ -1,0 +1,36 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+venv/
+**/venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Node.js
+node_modules/
+**/node_modules/
+
+# Build files
+dist/
+build/
+
+# Uploaded resumes and personal files
+uploads/
+sample_resume.pdf
+
+# Interview history and reports
+interview_history.json
+interview_report.json
+structured_interview_history.json
+structured_interview_report.json
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
